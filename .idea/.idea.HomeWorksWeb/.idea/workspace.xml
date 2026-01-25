@@ -5,9 +5,7 @@
     <projectFile profileName="https">HomeWorksWeb.csproj</projectFile>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0daea3a7-2fb2-4bbe-a3f6-a4e7869e8744" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/Pages/Shared/_Layout.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/Pages/Shared/_Layout.cshtml" afterDir="false" />
-    </list>
+    <list default="true" id="0daea3a7-2fb2-4bbe-a3f6-a4e7869e8744" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -24,7 +22,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="web/hm4/ex1" />
+        <entry key="$PROJECT_DIR$" value="master" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -41,6 +39,12 @@
     &quot;accountId&quot;: &quot;c1720919-0061-4811-b5c7-0b986ca790d0&quot;
   }
 }</component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Pages/GreenEnergy.cshtml" root0="FORCE_HIGHLIGHTING" root1="FORCE_HIGHLIGHTING" root2="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Pages/GreenEnergy.cshtml.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Pages/TechCorp.cshtml" root0="FORCE_HIGHLIGHTING" root1="FORCE_HIGHLIGHTING" root2="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Pages/TechCorp.cshtml.cs" root0="FORCE_HIGHLIGHTING" />
+  </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 6
@@ -60,7 +64,6 @@
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;web/hm5/ex1&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
@@ -105,7 +108,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1769364231299</updated>
-      <workItem from="1769364232453" duration="1605000" />
+      <workItem from="1769364232453" duration="2276000" />
     </task>
     <task id="LOCAL-00001" summary="hm4 done">
       <option name="closed" value="true" />
@@ -131,7 +134,39 @@
       <option name="project" value="LOCAL" />
       <updated>1769373723780</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="Remove Privacy link from layout and add workspace configuration file">
+      <option name="closed" value="true" />
+      <created>1769374133978</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1769374133978</updated>
+    </task>
+    <task id="LOCAL-00005" summary="remove privacy link from footer in layout">
+      <option name="closed" value="true" />
+      <created>1769374160987</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1769374160987</updated>
+    </task>
+    <task id="LOCAL-00006" summary="remove Privacy link from footer">
+      <option name="closed" value="true" />
+      <created>1769374189797</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1769374189797</updated>
+    </task>
+    <task id="LOCAL-00007" summary="Remove Privacy link from footer in layout">
+      <option name="closed" value="true" />
+      <created>1769374219126</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1769374219126</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -145,7 +180,11 @@
     <MESSAGE value="hm4 done" />
     <MESSAGE value="Remove Privacy link from layout and add migration XML files" />
     <MESSAGE value="remove Privacy link from navigation menu" />
-    <option name="LAST_COMMIT_MESSAGE" value="remove Privacy link from navigation menu" />
+    <MESSAGE value="Remove Privacy link from layout and add workspace configuration file" />
+    <MESSAGE value="remove privacy link from footer in layout" />
+    <MESSAGE value="remove Privacy link from footer" />
+    <MESSAGE value="Remove Privacy link from footer in layout" />
+    <option name="LAST_COMMIT_MESSAGE" value="Remove Privacy link from footer in layout" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

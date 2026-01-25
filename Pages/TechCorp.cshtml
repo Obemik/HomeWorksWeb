@@ -1,0 +1,88 @@
+@page
+@model TechCorpModel
+@{
+    Layout = "_Layout";
+}
+
+@section Title {
+    TechCorp - Інноваційні технології
+}
+
+@section Styles {
+    <style>
+        .company-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+            color: white !important;
+        }
+        
+        .company-header h2 {
+            color: white;
+            font-weight: bold;
+        }
+        
+        .company-description {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+        
+        .info-card {
+            border: 2px solid #667eea;
+            transition: transform 0.3s;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+    </style>
+}
+
+@section CompanyName {
+    TechCorp Solutions
+}
+
+@section CompanyDescription {
+    <p class="lead">
+        <strong>TechCorp Solutions</strong> - провідна компанія у сфері розробки програмного забезпечення 
+        та інноваційних IT-рішень. Ми спеціалізуємось на створенні корпоративних систем, 
+        мобільних додатків та хмарних сервісів.
+    </p>
+}
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card info-card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">📍 Адреса</h5>
+                <p class="card-text">вул. Інноваційна, 25, Київ, Україна</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card info-card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">📞 Контакти</h5>
+                <p class="card-text">+380 44 123 4567<br>info@techcorp.ua</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card info-card">
+            <div class="card-body">
+                <h5 class="card-title">💼 Наші послуги</h5>
+                <ul>
+                    <li>Розробка веб-додатків</li>
+                    <li>Мобільна розробка (iOS, Android)</li>
+                    <li>Хмарні рішення та DevOps</li>
+                    <li>Штучний інтелект та Machine Learning</li>
+                    <li>Консалтинг та технічна підтримка</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

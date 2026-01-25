@@ -1,0 +1,49 @@
+@page
+@model OrderModel
+@{
+    ViewData["Title"] = "Замовлення";
+}
+
+<div class="row">
+    <div class="col-md-6 mx-auto">
+        <h2>Форма замовлення</h2>
+
+        @if (Model.IsOrderSubmitted)
+        {
+            <div class="alert alert-success mt-3">
+                <h4>Замовлення прийнято!</h4>
+                <p><strong>Ім'я:</strong> @Model.CustomerName</p>
+                <p><strong>Напій:</strong> @Model.SelectedDrink</p>
+                <p><strong>Коментар:</strong> @Model.Comment</p>
+            </div>
+            <a asp-page="/Order" class="btn btn-primary">Нове замовлення</a>
+        }
+        else
+        {
+            <form method="post" class="mt-3">
+                <div class="mb-3">
+                    <label asp-for="CustomerName" class="form-label">Ім'я</label>
+                    <input asp-for="CustomerName" class="form-control" required />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="SelectedDrink" class="form-label">Виберіть напій</label>
+                    <select asp-for="SelectedDrink" class="form-select" required>
+                        <option value="">Оберіть...</option>
+                        <option value="Еспресо">Еспресо</option>
+                        <option value="Капучино">Капучино</option>
+                        <option value="Лате">Лате</option>
+                        <option value="Американо">Американо</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Comment" class="form-label">Коментар до замовлення</label>
+                    <textarea asp-for="Comment" class="form-control" rows="3"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Замовити</button>
+            </form>
+        }
+    </div>
+</div>

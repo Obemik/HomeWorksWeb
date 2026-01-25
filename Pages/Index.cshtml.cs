@@ -1,12 +1,20 @@
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using HomeWorksWeb.Models;
 
-namespace HomeWorksWeb.Pages;
-
-public class IndexModel : PageModel
+namespace HomeWorksWeb.Pages
 {
-    public void OnGet()
+    public class IndexModel : PageModel
     {
+        public DrinkInfo DrinkOfDay { get; set; }
 
+        public void OnGet()
+        {
+            DrinkOfDay = new DrinkInfo
+            {
+                Name = "Капучино з корицею",
+                Description = "Ніжний капучино з додаванням натуральної кориці та молочною піною",
+                Price = 65
+            };
+        }
     }
 }

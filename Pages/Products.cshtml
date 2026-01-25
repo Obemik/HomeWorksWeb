@@ -1,0 +1,228 @@
+@page
+@model HomeWorksWeb.Pages.ProductsModel
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Список товарів</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .table-wrapper {
+            padding: 30px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        thead th {
+            padding: 18px 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.95em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background: #f8f9ff;
+            transform: scale(1.01);
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+        }
+
+        tbody td {
+            padding: 16px 15px;
+            font-size: 0.95em;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .category-badge {
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .category-electronics {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .category-food {
+            background: #f1f8e9;
+            color: #558b2f;
+        }
+
+        .category-clothing {
+            background: #fce4ec;
+            color: #c2185b;
+        }
+
+        .category-books {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .price {
+            font-weight: 600;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+
+        .quantity {
+            font-weight: 600;
+        }
+
+        .date {
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📦 Каталог товарів</h1>
+            <p class="subtitle">Перегляд наявних товарів у магазині</p>
+        </header>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Назва товару</th>
+                        <th>Ціна (грн)</th>
+                        <th>Кількість</th>
+                        <th>Наявність</th>
+                        <th>Знижка</th>
+                        <th>Категорія</th>
+                        <th>Дата додавання</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var product in Model.Products)
+                    {
+                        <tr>
+                            <td>@product.Id</td>
+                            <td><strong>@product.Name</strong></td>
+                            <td><span class="price">@product.Price.ToString("N2")</span></td>
+                            <td><span class="quantity">@product.Quantity шт.</span></td>
+                            <td>
+                                <span class="badge @(product.IsAvailable ? "badge-success" : "badge-danger")">
+                                    @(product.IsAvailable ? "Доступний" : "Недоступний")
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge @(product.IsDiscounted ? "badge-success" : "badge-warning")">
+                                    @(product.IsDiscounted ? "Є знижка" : "Немає знижки")
+                                </span>
+                            </td>
+                            <td>
+                                @switch (product.Category)
+                                {
+                                    case ProductCategory.Electronics:
+                                        <span class="category-badge category-electronics">🔌 Електроніка</span>
+                                        break;
+                                    case ProductCategory.Food:
+                                        <span class="category-badge category-food">🍎 Харчування</span>
+                                        break;
+                                    case ProductCategory.Clothing:
+                                        <span class="category-badge category-clothing">👕 Одяг</span>
+                                        break;
+                                    case ProductCategory.Books:
+                                        <span class="category-badge category-books">📚 Книги</span>
+                                        break;
+                                }
+                            </td>
+                            <td><span class="date">@product.CreatedDate.ToString("dd.MM.yyyy")</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,10 +1,159 @@
 ﻿@page
-@model IndexModel
+@using EventRegistrationApp.Models
+@model EventRegistrationApp.Pages.IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Event Registration";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container mt-4">
+    <h1 class="mb-4">Реєстрація учасника події</h1>
+
+    @if (Model.IsSubmitted && Model.Registration != null)
+    {
+        <div class="alert alert-success mb-4">
+            <h4>Дані реєстрації:</h4>
+            <table class="table table-bordered mt-3">
+                <tbody>
+                    <tr>
+                        <th>Повне ім'я</th>
+                        <td>@Model.Registration.FullName</td>
+                    </tr>
+                    <tr>
+                        <th>Email</th>
+                        <td>@Model.Registration.Email</td>
+                    </tr>
+                    <tr>
+                        <th>Номер телефону</th>
+                        <td>@Model.Registration.PhoneNumber</td>
+                    </tr>
+                    <tr>
+                        <th>Вік</th>
+                        <td>@Model.Registration.Age</td>
+                    </tr>
+                    <tr>
+                        <th>Кількість квитків</th>
+                        <td>@Model.Registration.TicketCount</td>
+                    </tr>
+                    <tr>
+                        <th>Тип квитка</th>
+                        <td>@Model.Registration.TicketType</td>
+                    </tr>
+                    <tr>
+                        <th>Формат участі</th>
+                        <td>@Model.Registration.ParticipationType</td>
+                    </tr>
+                    <tr>
+                        <th>Обід включено</th>
+                        <td>@(Model.Registration.IncludeLunch ? "Так" : "Ні")</td>
+                    </tr>
+                    <tr>
+                        <th>Потрібен сертифікат</th>
+                        <td>@(Model.Registration.NeedsCertificate ? "Так" : "Ні")</td>
+                    </tr>
+                    <tr>
+                        <th>Коментар</th>
+                        <td>@Model.Registration.Comment</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <form method="post">
+        <div class="card mb-3">
+            <div class="card-header">
+                <h5>1. Персональні дані</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label asp-for="Registration.FullName" class="form-label">Повне ім'я</label>
+                    <input asp-for="Registration.FullName" class="form-control" />
+                    <span asp-validation-for="Registration.FullName" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Registration.Email" class="form-label">Email</label>
+                    <input asp-for="Registration.Email" type="email" class="form-control" />
+                    <span asp-validation-for="Registration.Email" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Registration.PhoneNumber" class="form-label">Номер телефону</label>
+                    <input asp-for="Registration.PhoneNumber" type="tel" class="form-control" />
+                    <span asp-validation-for="Registration.PhoneNumber" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h5>2. Дані участі</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label asp-for="Registration.Age" class="form-label">Вік</label>
+                    <input asp-for="Registration.Age" type="number" class="form-control" />
+                    <span asp-validation-for="Registration.Age" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Registration.TicketCount" class="form-label">Кількість квитків</label>
+                    <input asp-for="Registration.TicketCount" type="number" class="form-control" />
+                    <span asp-validation-for="Registration.TicketCount" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Registration.TicketType" class="form-label">Тип квитка</label>
+                    <select asp-for="Registration.TicketType" class="form-select" asp-items="Html.GetEnumSelectList<TicketType>()">
+                        <option value="">Оберіть тип</option>
+                    </select>
+                    <span asp-validation-for="Registration.TicketType" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h5>3. Формат участі</h5>
+            </div>
+            <div class="card-body">
+                <div class="form-check">
+                    <input asp-for="Registration.ParticipationType" type="radio" value="Online" class="form-check-input" id="online" />
+                    <label class="form-check-label" for="online">Online</label>
+                </div>
+                <div class="form-check">
+                    <input asp-for="Registration.ParticipationType" type="radio" value="Offline" class="form-check-input" id="offline" />
+                    <label class="form-check-label" for="offline">Offline</label>
+                </div>
+                <span asp-validation-for="Registration.ParticipationType" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h5>4. Додаткові опції</h5>
+            </div>
+            <div class="card-body">
+                <div class="form-check mb-2">
+                    <input asp-for="Registration.IncludeLunch" type="checkbox" class="form-check-input" />
+                    <label asp-for="Registration.IncludeLunch" class="form-check-label">Обід включено</label>
+                </div>
+                <div class="form-check">
+                    <input asp-for="Registration.NeedsCertificate" type="checkbox" class="form-check-input" />
+                    <label asp-for="Registration.NeedsCertificate" class="form-check-label">Потрібен сертифікат</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h5>5. Коментар</h5>
+            </div>
+            <div class="card-body">
+                <textarea asp-for="Registration.Comment" class="form-control" rows="4"></textarea>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Зареєструватися</button>
+    </form>
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
